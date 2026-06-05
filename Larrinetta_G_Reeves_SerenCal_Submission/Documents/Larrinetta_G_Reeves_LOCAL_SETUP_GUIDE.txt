@@ -1,0 +1,55 @@
+================================================================================
+  SerenCal — LOCAL SETUP GUIDE (Windows)
+  Larrinetta G. Reeves | Website Development Intern
+  Solitaire Infosystems | May 2026
+================================================================================
+
+WHAT YOU NEED
+-------------
+- PHP 8.0 or newer (PHP 8.2 used during development)
+- Chrome, Edge, or Firefox
+- The SerenCal_Application folder (contains index.html)
+
+OPTION A — XAMPP (easiest)
+--------------------------
+1. Install XAMPP from https://www.apachefriends.org/
+2. Start Apache in the XAMPP Control Panel
+3. Copy SerenCal_Application to C:\xampp\htdocs\SerenCal
+4. Open http://localhost/SerenCal/
+
+OPTION B — PHP built-in server (used for this project)
+------------------------------------------------------
+1. Install PHP: https://windows.php.net/download/
+2. Open PowerShell or Command Prompt
+3. Go to the application folder:
+     cd path\to\SerenCal_Application
+4. Start the server:
+     php -S localhost:8080
+5. Keep the window open
+6. In your browser open:  http://localhost:8080/
+
+IMPORTANT
+---------
+Do NOT open index.html as a file (file://). AJAX needs the PHP server.
+
+VERIFY
+------
+- Fill in gender, age, height, weight, activity
+- Click Calculate
+- Results appear on the right WITHOUT reloading the page
+
+FOLDER STRUCTURE
+----------------
+SerenCal_Application/
+  index.html
+  assets/css/serencal.css
+  assets/js/app.js
+  api/calculate.php
+
+STOP SERVER
+-----------
+Press Ctrl+C in the terminal.
+
+Contact for submission: solitaireprojects2011@gmail.com
+
+Prepared by Larrinetta G. Reeves

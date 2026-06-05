@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-family="Nunito, Segoe UI, sans-serif">
+  <rect width="800" height="480" fill="#f0ebe6"/>
+  <rect x="40" y="30" width="720" height="420" rx="16" fill="#faf8f6" stroke="#ddd8d3"/>
+  <rect x="40" y="30" width="720" height="56" fill="#fff" stroke="#eee"/>
+  <circle cx="72" cy="58" r="14" fill="#7d9b84"/>
+  <text x="96" y="54" font-size="20" font-weight="600" fill="#5f7a66" font-family="Georgia, serif">SerenCal</text>
+  <text x="96" y="70" font-size="9" fill="#6b6560">Calorie requirement calculator</text>
+  <rect x="60" y="110" width="320" height="300" rx="10" fill="#fff" stroke="#e8e4e0"/>
+  <text x="80" y="140" font-size="13" font-weight="600" fill="#2c2a28">Tell us about you</text>
+  <rect x="80" y="155" width="120" height="28" rx="14" fill="#5f7a66"/>
+  <text x="140" y="173" text-anchor="middle" font-size="10" fill="#fff">Metric</text>
+  <rect x="80" y="195" width="280" height="24" rx="4" fill="#f6f4f2" stroke="#ddd8d3"/>
+  <rect x="80" y="230" width="280" height="24" rx="4" fill="#f6f4f2" stroke="#ddd8d3"/>
+  <rect x="80" y="265" width="280" height="24" rx="4" fill="#f6f4f2" stroke="#ddd8d3"/>
+  <rect x="80" y="310" width="140" height="36" rx="18" fill="#5f7a66"/>
+  <text x="150" y="332" text-anchor="middle" font-size="12" fill="#fff">Calculate</text>
+  <rect x="400" y="110" width="340" height="300" rx="10" fill="#fff" stroke="#e8e4e0"/>
+  <text x="420" y="140" font-size="13" font-weight="600" fill="#2c2a28">Your results</text>
+  <rect x="420" y="160" width="300" height="220" rx="8" fill="linear-gradient(#f6f2ee,#fff)"/>
+  <rect x="420" y="160" width="300" height="40" rx="8" fill="#e8f0ea"/>
+  <text x="430" y="185" font-size="12" font-weight="600" fill="#5f7a66">Your SerenCal snapshot</text>
+  <text x="430" y="220" font-size="11" fill="#6b6560">BMR</text>
+  <text x="560" y="220" font-size="11" font-weight="600" fill="#5f7a66">1,320 kcal/day</text>
+  <text x="430" y="250" font-size="11" fill="#6b6560">TDEE</text>
+  <text x="560" y="250" font-size="11" font-weight="600" fill="#5f7a66">2,046 kcal/day</text>
+  <text x="430" y="285" font-size="11" fill="#6b6560">Suggested</text>
+  <text x="560" y="285" font-size="13" font-weight="700" fill="#5f7a66">1,842 kcal/day</text>
+  <rect x="430" y="305" width="280" height="60" rx="6" fill="#e8f0ea" opacity="0.5" stroke="#7d9b84"/>
+  <text x="440" y="325" font-size="9" fill="#5f7a66">Smart picks for your goal</text>
+  <text x="360" y="465" text-anchor="middle" font-size="10" fill="#6b6560">SerenCal UI  developed by Larrinetta G. Reeves</text>
+</svg>

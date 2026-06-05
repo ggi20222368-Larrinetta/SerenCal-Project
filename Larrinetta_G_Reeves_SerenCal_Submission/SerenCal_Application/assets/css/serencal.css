@@ -1,0 +1,605 @@
+/* SerenCal — brand layer over Bootstrap */
+
+:root {
+  --serencal-bg: #faf8f6;
+  --serencal-surface: #ffffff;
+  --serencal-ink: #2c2a28;
+  --serencal-muted: #6b6560;
+  --serencal-sage: #7d9b84;
+  --serencal-sage-dark: #5f7a66;
+  --serencal-blush: #c9a9a6;
+  --serencal-accent: #b8a07a;
+  --serencal-focus: #5f7a66;
+  --serencal-radius: 0.75rem;
+  --serencal-shadow: 0 0.35rem 1.25rem rgba(44, 42, 40, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--serencal-ink);
+  background-color: var(--serencal-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.serencal-heading {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--serencal-ink);
+}
+
+.serencal-brand-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.65rem;
+  color: var(--serencal-sage-dark);
+}
+
+.serencal-brand-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.serencal-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #e8ddd4, var(--serencal-sage) 55%, var(--serencal-sage-dark));
+  box-shadow: var(--serencal-shadow);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.serencal-brand:hover .serencal-logo,
+.serencal-brand:focus-visible .serencal-logo {
+  transform: scale(1.06) rotate(-4deg);
+  box-shadow: 0 0.5rem 1.5rem rgba(95, 122, 102, 0.35);
+}
+
+.serencal-header {
+  background: var(--serencal-surface);
+}
+
+.navbar .nav-link {
+  position: relative;
+  font-weight: 600;
+  color: var(--serencal-muted);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: var(--serencal-sage-dark);
+}
+
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  right: 0.35rem;
+  bottom: 0.15rem;
+  height: 2px;
+  background: var(--serencal-sage);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+  border-radius: 2px;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.hero {
+  background: linear-gradient(165deg, #fdfcfa 0%, #f3ebe4 100%);
+}
+
+.serencal-hero-decor {
+  position: relative;
+  overflow: hidden;
+}
+
+.serencal-hero-decor::before,
+.serencal-hero-decor::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.45;
+  z-index: 0;
+}
+
+.serencal-hero-decor::before {
+  width: 18rem;
+  height: 18rem;
+  right: -5rem;
+  top: -6rem;
+  background: radial-gradient(circle, rgba(125, 155, 132, 0.35) 0%, transparent 70%);
+  animation: serencalFloat 14s ease-in-out infinite;
+}
+
+.serencal-hero-decor::after {
+  width: 12rem;
+  height: 12rem;
+  left: -3rem;
+  bottom: -4rem;
+  background: radial-gradient(circle, rgba(201, 169, 166, 0.35) 0%, transparent 70%);
+  animation: serencalFloat 11s ease-in-out infinite reverse;
+}
+
+.serencal-hero-decor .container {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes serencalFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(0.75rem, 0.5rem) scale(1.05);
+  }
+}
+
+.serencal-reveal {
+  animation: serencalFadeUp 0.7s ease both;
+}
+
+.serencal-reveal-delay-1 {
+  animation-delay: 0.12s;
+}
+
+@keyframes serencalFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.serencal-card-interactive {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.serencal-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1.75rem rgba(44, 42, 40, 0.12) !important;
+}
+
+.serencal-insight {
+  min-height: 1.35rem;
+  padding-left: 0.65rem;
+  border-left: 3px solid rgba(125, 155, 132, 0.45);
+  color: var(--serencal-muted);
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.serencal-readiness .serencal-progress {
+  height: 0.45rem;
+  background-color: rgba(125, 155, 132, 0.12);
+}
+
+.serencal-progress-bar {
+  background: linear-gradient(90deg, var(--serencal-sage), var(--serencal-sage-dark));
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.serencal-pulse-text {
+  animation: serencalPulseOpacity 1.2s ease-in-out infinite;
+}
+
+@keyframes serencalPulseOpacity {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.serencal-results-card {
+  transition: box-shadow 0.3s ease;
+}
+
+.serencal-results-card.is-highlighted {
+  animation: serencalResultPop 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  box-shadow: 0 0.6rem 2rem rgba(95, 122, 102, 0.22) !important;
+}
+
+@keyframes serencalResultPop {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.serencal-metric {
+  font-variant-numeric: tabular-nums;
+}
+
+.serencal-metric-highlight {
+  transition: color 0.3s ease;
+}
+
+.serencal-form-shake {
+  animation: serencalShake 0.45s ease;
+}
+
+@keyframes serencalShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.form-control,
+.form-select {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-control:not(:disabled):hover,
+.form-select:not(:disabled):hover {
+  border-color: #cfc8c0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serencal-reveal,
+  .serencal-reveal-delay-1,
+  .serencal-hero-decor::before,
+  .serencal-hero-decor::after,
+  .serencal-pulse-text,
+  .serencal-results-card.is-highlighted,
+  .serencal-form-shake,
+  .serencal-tip-item {
+    animation: none !important;
+  }
+
+  .serencal-tip-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .serencal-results-dl .serencal-dl-pair,
+  .serencal-results-dl.serencal-results-dl--live .serencal-dl-pair {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .serencal-insights,
+  .serencal-insights.serencal-insights--shown {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .serencal-note-fade,
+  .serencal-note-fade.serencal-note-fade--shown {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .serencal-card-interactive:hover {
+    transform: none;
+  }
+
+  .serencal-logo,
+  .serencal-card-interactive,
+  .serencal-progress-bar {
+    transition: none;
+  }
+
+  .serencal-hero-decor::before,
+  .serencal-hero-decor::after {
+    opacity: 0.25;
+  }
+}
+
+.serencal-section-alt {
+  background: linear-gradient(180deg, #f6f2ee 0%, #faf8f6 100%) !important;
+}
+
+.serencal-card {
+  border-radius: var(--serencal-radius) !important;
+  box-shadow: var(--serencal-shadow) !important;
+}
+
+.serencal-results-header {
+  background: linear-gradient(90deg, rgba(125, 155, 132, 0.15), rgba(201, 169, 166, 0.12));
+}
+
+.serencal-dl dt {
+  font-weight: 600;
+  color: var(--serencal-muted);
+}
+
+.serencal-dl dd {
+  margin-bottom: 0.75rem;
+}
+
+.serencal-dl dd:last-of-type {
+  margin-bottom: 0;
+}
+
+.btn-serencal-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--serencal-sage-dark);
+  --bs-btn-border-color: var(--serencal-sage-dark);
+  --bs-btn-hover-bg: #4d6654;
+  --bs-btn-hover-border-color: #4d6654;
+  --bs-btn-active-bg: #435648;
+  --bs-btn-active-border-color: #435648;
+  --bs-btn-focus-shadow-rgb: 95, 122, 102;
+  font-weight: 700;
+  border-radius: 2rem;
+  padding-inline: 1.5rem;
+}
+
+.btn-outline-secondary {
+  border-radius: 2rem;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  border-radius: 0.5rem;
+  border-color: #ddd8d3;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--serencal-sage);
+  box-shadow: 0 0 0 0.2rem rgba(125, 155, 132, 0.25);
+}
+
+.btn-check:checked + .btn-outline-secondary {
+  background-color: var(--serencal-sage);
+  border-color: var(--serencal-sage);
+  color: #fff;
+}
+
+.form-check-input:focus {
+  border-color: var(--serencal-sage);
+  box-shadow: 0 0 0 0.2rem rgba(125, 155, 132, 0.25);
+}
+
+.form-check-input:checked {
+  background-color: var(--serencal-sage-dark);
+  border-color: var(--serencal-sage-dark);
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 1080;
+  padding: 0.5rem 1rem;
+  background: var(--serencal-surface);
+  border-radius: 0.35rem;
+  box-shadow: var(--serencal-shadow);
+  transform: translateY(-120%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--serencal-focus);
+  outline-offset: 2px;
+}
+
+.serencal-footer {
+  background: var(--serencal-surface);
+}
+
+#results-panel .card {
+  border-radius: var(--serencal-radius);
+  box-shadow: var(--serencal-shadow);
+}
+
+#results-panel {
+  scroll-margin-top: 5.5rem;
+}
+
+.serencal-results-dl > .serencal-dl-pair {
+  margin-bottom: 0.45rem;
+}
+
+.serencal-results-dl > .serencal-dl-pair:last-child {
+  margin-bottom: 0;
+}
+
+.serencal-results-dl .serencal-dl-pair .row > dt,
+.serencal-results-dl .serencal-dl-pair .row > dd {
+  margin-bottom: 0;
+}
+
+.serencal-results-dl .serencal-dl-pair {
+  opacity: 0;
+  transform: translateY(0.65rem);
+}
+
+.serencal-results-dl.serencal-results-dl--live .serencal-dl-pair {
+  animation: serencalDlPairIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--stagger, 0) * 0.14s);
+}
+
+.serencal-metric-aux {
+  min-height: 1.5rem;
+}
+
+@keyframes serencalDlPairIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.65rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.serencal-insights {
+  padding: 1rem 1.1rem;
+  border-radius: var(--serencal-radius);
+  background: linear-gradient(135deg, rgba(125, 155, 132, 0.1), rgba(201, 169, 166, 0.08));
+  border: 1px solid rgba(125, 155, 132, 0.22);
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.serencal-insights.serencal-insights--shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.serencal-insights-headline {
+  font-weight: 600;
+  color: var(--serencal-ink);
+  line-height: 1.45;
+}
+
+.serencal-insights-meta dd {
+  margin-bottom: 0.45rem;
+}
+
+.serencal-insights-meta dd:last-of-type {
+  margin-bottom: 0;
+}
+
+.serencal-tips {
+  margin-top: 0.25rem;
+}
+
+.serencal-tip-item {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed rgba(107, 101, 96, 0.2);
+  opacity: 0;
+  animation: serencalTipIn 0.45s ease forwards;
+}
+
+.serencal-tip-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.serencal-tip-mark {
+  flex-shrink: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-top: 0.4rem;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--serencal-sage), var(--serencal-sage-dark));
+  box-shadow: 0 0 0 3px rgba(125, 155, 132, 0.2);
+}
+
+.serencal-tip-text {
+  flex: 1;
+  line-height: 1.5;
+  color: var(--serencal-muted);
+}
+
+@keyframes serencalTipIn {
+  from {
+    opacity: 0;
+    transform: translateX(-0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.serencal-note-fade {
+  opacity: 0;
+  transform: translateY(0.35rem);
+  transition: opacity 0.65s ease 0.25s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.serencal-note-fade.serencal-note-fade--shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#out-target {
+  color: var(--serencal-sage-dark);
+  font-size: 1.15rem;
+}
+
+.is-invalid ~ .invalid-feedback,
+.invalid-feedback.d-block {
+  display: block !important;
+}
+
+@media print {
+  .serencal-header,
+  .hero,
+  .navbar-toggler,
+  #calculator form button,
+  .skip-link {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  #results-panel {
+    display: block !important;
+  }
+
+  #results-placeholder {
+    display: none !important;
+  }
+
+  #results-loading {
+    display: none !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .display-5 {
+    font-size: 1.75rem;
+  }
+}

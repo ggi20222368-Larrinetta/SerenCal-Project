@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7d9b84"/>
+      <stop offset="100%" style="stop-color:#5f7a66"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="380" fill="#faf8f6"/>
+  <text x="360" y="32" text-anchor="middle" font-size="18" font-weight="600" fill="#2c2a28">SerenCal  Three-tier architecture</text>
+  <rect x="40" y="60" width="200" height="120" rx="12" fill="#fff" stroke="#7d9b84" stroke-width="2"/>
+  <text x="140" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#5f7a66">Presentation</text>
+  <text x="140" y="118" text-anchor="middle" font-size="11" fill="#6b6560">index.html</text>
+  <text x="140" y="136" text-anchor="middle" font-size="11" fill="#6b6560">Bootstrap 5</text>
+  <text x="140" y="154" text-anchor="middle" font-size="11" fill="#6b6560">serencal.css</text>
+  <rect x="260" y="60" width="200" height="120" rx="12" fill="#fff" stroke="#c9a9a6" stroke-width="2"/>
+  <text x="360" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#5f7a66">Client logic</text>
+  <text x="360" y="118" text-anchor="middle" font-size="11" fill="#6b6560">app.js</text>
+  <text x="360" y="136" text-anchor="middle" font-size="11" fill="#6b6560">Validation</text>
+  <text x="360" y="154" text-anchor="middle" font-size="11" fill="#6b6560">fetch() AJAX</text>
+  <rect x="480" y="60" width="200" height="120" rx="12" fill="#fff" stroke="#7d9b84" stroke-width="2"/>
+  <text x="580" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#5f7a66">Server API</text>
+  <text x="580" y="118" text-anchor="middle" font-size="11" fill="#6b6560">calculate.php</text>
+  <text x="580" y="136" text-anchor="middle" font-size="11" fill="#6b6560">JSON in/out</text>
+  <text x="580" y="154" text-anchor="middle" font-size="11" fill="#6b6560">BMR / TDEE math</text>
+  <path d="M240 120 L260 120" stroke="#5f7a66" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M460 120 L480 120" stroke="#5f7a66" stroke-width="2"/>
+  <polygon points="258,120 252,116 252,124" fill="#5f7a66"/>
+  <polygon points="478,120 472,116 472,124" fill="#5f7a66"/>
+  <rect x="120" y="220" width="480" height="130" rx="12" fill="url(#g1)" opacity="0.15" stroke="#5f7a66"/>
+  <text x="360" y="252" text-anchor="middle" font-size="13" font-weight="600" fill="#2c2a28">Browser (user PC)  PHP built-in server</text>
+  <text x="360" y="278" text-anchor="middle" font-size="11" fill="#6b6560">php -S localhost:8080  ’  http://localhost:8080/</text>
+  <text x="360" y="302" text-anchor="middle" font-size="11" fill="#6b6560">No full page reload  results update via AJAX</text>
+  <text x="360" y="330" text-anchor="middle" font-size="10" fill="#6b6560">Prepared by Larrinetta G. Reeves  Solitaire Infosystems internship</text>
+</svg>

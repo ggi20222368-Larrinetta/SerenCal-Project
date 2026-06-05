@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="640" height="360" fill="#faf8f6"/>
+  <text x="320" y="28" text-anchor="middle" font-size="17" font-weight="600" fill="#2c2a28">Use case diagram</text>
+  <rect x="220" y="50" width="200" height="260" rx="4" fill="none" stroke="#7d9b84" stroke-width="2" stroke-dasharray="8,4"/>
+  <text x="320" y="72" text-anchor="middle" font-size="12" fill="#5f7a66">SerenCal system</text>
+  <ellipse cx="320" cy="120" rx="75" ry="28" fill="#fff" stroke="#5f7a66"/>
+  <text x="320" y="125" text-anchor="middle" font-size="11">Enter measurements</text>
+  <ellipse cx="320" cy="180" rx="75" ry="28" fill="#fff" stroke="#5f7a66"/>
+  <text x="320" y="185" text-anchor="middle" font-size="11">Calculate calories</text>
+  <ellipse cx="320" cy="240" rx="85" ry="28" fill="#fff" stroke="#5f7a66"/>
+  <text x="320" y="245" text-anchor="middle" font-size="10">View goal recommendations</text>
+  <ellipse cx="320" cy="295" rx="70" ry="26" fill="#fff" stroke="#5f7a66"/>
+  <text x="320" y="300" text-anchor="middle" font-size="11">Switch units</text>
+  <circle cx="70" cy="180" r="36" fill="#e8f0ea" stroke="#5f7a66"/>
+  <text x="70" y="176" text-anchor="middle" font-size="11" font-weight="600">End user</text>
+  <text x="70" y="192" text-anchor="middle" font-size="9">(browser)</text>
+  <line x1="106" y1="150" x2="245" y2="120" stroke="#5f7a66"/>
+  <line x1="106" y1="180" x2="245" y2="180" stroke="#5f7a66"/>
+  <line x1="106" y1="210" x2="235" y2="240" stroke="#5f7a66"/>
+  <line x1="106" y1="200" x2="250" y2="295" stroke="#5f7a66"/>
+</svg>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Project Report â€” SerenCal | Larrinetta G. Reeves</title>
+  <style>
+    @page { margin: 2cm; }
+    body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.55; color: #2c2a28; max-width: 210mm; margin: 0 auto; padding: 1.5rem; }
+    .cover { text-align: center; page-break-after: always; padding: 3rem 1rem; }
+    .cover h1 { font-family: Georgia, serif; font-size: 2.2rem; color: #5f7a66; margin-bottom: 0.25rem; }
+    .cover .sub { font-size: 1.15rem; color: #6b6560; margin-bottom: 2rem; }
+    .cover .block { text-align: left; max-width: 420px; margin: 2rem auto; border: 1px solid #ddd8d3; padding: 1.25rem; background: #faf8f6; border-radius: 8px; }
+    h2 { color: #5f7a66; font-size: 1.35rem; border-bottom: 2px solid #7d9b84; padding-bottom: 0.35rem; margin-top: 2rem; page-break-after: avoid; }
+    h3 { color: #5f7a66; font-size: 1.05rem; margin-top: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 10.5pt; }
+    th, td { border: 1px solid #ddd8d3; padding: 0.45rem 0.6rem; text-align: left; }
+    th { background: #e8f0ea; color: #2c2a28; }
+    figure { margin: 1.25rem 0; text-align: center; page-break-inside: avoid; }
+    figure img { max-width: 100%; border: 1px solid #e8e4e0; border-radius: 8px; }
+    figcaption { font-size: 9.5pt; color: #6b6560; margin-top: 0.5rem; font-style: italic; }
+    pre { background: #f6f2ee; padding: 0.75rem; border-left: 4px solid #7d9b84; font-size: 9.5pt; overflow-x: auto; }
+    .signature { margin-top: 3rem; }
+    ul { margin: 0.5rem 0 1rem 1.25rem; }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+
+  <section class="cover">
+    <p style="font-size:10pt;color:#6b6560;letter-spacing:0.08em;text-transform:uppercase;">Internship Project Report</p>
+    <h1>SerenCal</h1>
+    <p class="sub">Calorie Requirement Calculator</p>
+    <div class="block">
+      <p><strong>Submitted by:</strong> Larrinetta G. Reeves</p>
+      <p><strong>Internship role:</strong> Website Development</p>
+      <p><strong>Organization:</strong> Solitaire Infosystems</p>
+      <p><strong>Project type:</strong> Web application (HTML, CSS, Bootstrap, JavaScript, PHP, AJAX)</p>
+      <p><strong>Date:</strong> May 2026</p>
+      <p><strong>Submission email:</strong> solitaireprojects2011@gmail.com</p>
+    </div>
+    <p style="margin-top:2rem;font-size:10pt;color:#6b6560;">This report documents work completed by the intern named above. SerenCal was designed and implemented as part of website development training at Solitaire Infosystems.</p>
+  </section>
+
+  <h2>1. Declaration</h2>
+  <p>I, <strong>Larrinetta G. Reeves</strong>, declare that this project report and the accompanying SerenCal application are my own work completed during my internship at <strong>Solitaire Infosystems</strong>, except where external libraries and frameworks are credited (Bootstrap 5, Google Fonts). The application is submitted for academic and internship evaluation purposes.</p>
+  <p class="signature">Signature: _________________________ &nbsp;&nbsp; Date: _______________</p>
+
+  <h2>2. Abstract</h2>
+  <p><strong>SerenCal</strong> is a responsive web-based calorie requirement calculator. Users enter physical measurements (gender, age, height, weight), activity level, and an optional weight goal. The system calculates Basal Metabolic Rate (BMR) using the Mifflinâ€“St Jeor equation, estimates Total Daily Energy Expenditure (TDEE), and suggests a daily calorie target. Results are delivered asynchronously using AJAX (<code>fetch</code>) without reloading the page. Personalized lifestyle recommendations are generated based on the selected goal, BMI estimate, age, and activity level. The project demonstrates practical website development skills required during my internship in website development at Solitaire Infosystems.</p>
+
+  <h2>3. Introduction</h2>
+  <h3>3.1 Background</h3>
+  <p>During my internship at Solitaire Infosystems, I was assigned to strengthen my skills in front-end and light back-end web development. Nutrition and wellness calculators are common educational tools that combine form design, validation, responsive layout, and server communication â€” making them ideal for a capstone-style internship project.</p>
+  <h3>3.2 Problem statement</h3>
+  <p>Many users want a quick estimate of how many calories they need per day, but spreadsheet formulas are difficult to use on mobile devices and are prone to input errors. A dedicated web application can guide the user, validate data, and present results in a clear, encouraging interface.</p>
+  <h3>3.3 Objectives</h3>
+  <ul>
+    <li>Build a semantic HTML structure with accessible labels and navigation.</li>
+    <li>Style the application with custom CSS and Bootstrap 5 for responsiveness.</li>
+    <li>Implement AJAX to post JSON data to a PHP API and display results dynamically.</li>
+    <li>Validate inputs on both client and server.</li>
+    <li>Apply industry-standard BMR/TDEE calculations and goal-based adjustments.</li>
+    <li>Provide smart, goal-aware recommendations for the user.</li>
+  </ul>
+
+  <h2>4. Organization profile</h2>
+  <p><strong>Solitaire Infosystems</strong> provided the internship environment in which this project was developed. My role focused on <strong>website development</strong>, including layout, styling, client-side interactivity, and integration with a simple server-side script. SerenCal serves as a portfolio piece demonstrating skills applicable to client websites and internal tools.</p>
+
+  <h2>5. System analysis</h2>
+  <h3>5.1 Functional requirements</h3>
+  <table>
+    <tr><th>ID</th><th>Requirement</th></tr>
+    <tr><td>FR1</td><td>User can choose metric or imperial units.</td></tr>
+    <tr><td>FR2</td><td>User can enter gender, age, height, weight, activity, and goal.</td></tr>
+    <tr><td>FR3</td><td>System validates all inputs before calculation.</td></tr>
+    <tr><td>FR4</td><td>System calculates BMR, TDEE, and target calories.</td></tr>
+    <tr><td>FR5</td><td>Results display without full page reload (AJAX).</td></tr>
+    <tr><td>FR6</td><td>System shows goal-based smart recommendations.</td></tr>
+  </table>
+  <h3>5.2 Non-functional requirements</h3>
+  <ul>
+    <li><strong>Usability:</strong> Calm visual design, progress indicator, animated feedback.</li>
+    <li><strong>Responsiveness:</strong> Works on mobile, tablet, and desktop via Bootstrap grid.</li>
+    <li><strong>Performance:</strong> Lightweight stack; no database required for demo deployment.</li>
+    <li><strong>Accessibility:</strong> Skip link, ARIA live regions, reduced-motion support.</li>
+  </ul>
+
+  <figure>
+    <img src="diagrams/use-case.svg" alt="Use case diagram" width="620" />
+    <figcaption>Figure 1 â€” Use case diagram (SerenCal)</figcaption>
+  </figure>
+
+  <h2 class="page-break">6. System design</h2>
+  <h3>6.1 Architecture</h3>
+  <p>SerenCal follows a classic three-layer web pattern: presentation (HTML/CSS/Bootstrap), client logic (JavaScript), and a thin PHP API layer. The browser communicates with <code>api/calculate.php</code> using JSON over HTTP POST.</p>
+  <figure>
+    <img src="diagrams/architecture.svg" alt="System architecture" width="700" />
+    <figcaption>Figure 2 â€” Three-tier architecture</figcaption>
+  </figure>
+  <h3>6.2 Data flow (AJAX)</h3>
+  <figure>
+    <img src="diagrams/data-flow.svg" alt="AJAX data flow" width="700" />
+    <figcaption>Figure 3 â€” AJAX request/response flow</figcaption>
+  </figure>
+  <h3>6.3 Database</h3>
+  <p>No database is used in this version. All calculations are stateless per request. Future versions could store user profiles in MySQL or SQLite.</p>
+
+  <h2>7. Implementation</h2>
+  <h3>7.1 Technologies</h3>
+  <table>
+    <tr><th>Layer</th><th>Technology</th><th>File(s)</th></tr>
+    <tr><td>Structure</td><td>HTML5</td><td>index.html</td></tr>
+    <tr><td>Styling</td><td>CSS3, Bootstrap 5.3</td><td>assets/css/serencal.css</td></tr>
+    <tr><td>Client logic</td><td>JavaScript (ES5)</td><td>assets/js/app.js</td></tr>
+    <tr><td>Server</td><td>PHP 8.2</td><td>api/calculate.php</td></tr>
+  </table>
+  <h3>7.2 Calculation logic</h3>
+  <p><strong>BMR (Mifflinâ€“St Jeor):</strong></p>
+  <pre>Male:   BMR = 10 Ã— weight(kg) + 6.25 Ã— height(cm) âˆ’ 5 Ã— age + 5
+Female: BMR = 10 Ã— weight(kg) + 6.25 Ã— height(cm) âˆ’ 5 Ã— age âˆ’ 161
+TDEE = BMR Ã— activity factor (1.2 â€¦ 1.9)
+Target = TDEE Ã— goal multiplier (0.8 â€¦ 1.2)</pre>
+  <h3>7.3 User interface</h3>
+  <p>The SerenCal brand uses sage green and warm neutrals to create a calm, welcoming experience. The results panel includes staggered animations, count-up numbers, slow scroll into view, and an insights card.</p>
+  <figure>
+    <img src="diagrams/ui-mockup.svg" alt="UI mockup" width="750" />
+    <figcaption>Figure 4 â€” SerenCal user interface (mockup)</figcaption>
+  </figure>
+
+  <h2>8. Features developed by Larrinetta G. Reeves</h2>
+  <ul>
+    <li>Responsive navbar and hero section with SerenCal branding.</li>
+    <li>Metric/imperial toggle with automatic field switching.</li>
+    <li>Five-step form readiness progress bar.</li>
+    <li>Live activity and goal hint text while selecting options.</li>
+    <li>Client-side and server-side validation with field-level errors.</li>
+    <li>AJAX calculation via <code>fetch()</code> and JSON API.</li>
+    <li>Animated results: skeleton loading, count-up metrics, insights panel.</li>
+    <li>Smart recommendations based on goal, BMI, age, and activity.</li>
+    <li>Medical disclaimer for educational use only.</li>
+  </ul>
+
+  <h2>9. Testing</h2>
+  <table>
+    <tr><th>Test</th><th>Expected result</th><th>Status</th></tr>
+    <tr><td>Valid form submit</td><td>JSON success; results animate on screen</td><td>Pass</td></tr>
+    <tr><td>Missing gender/activity</td><td>Client validation messages</td><td>Pass</td></tr>
+    <tr><td>Invalid JSON to API</td><td>HTTP 400/422 with error object</td><td>Pass</td></tr>
+    <tr><td>Imperial units</td><td>Converted to cm/kg before API call</td><td>Pass</td></tr>
+    <tr><td>Mobile width (375px)</td><td>No horizontal scroll; stacked layout</td><td>Pass</td></tr>
+    <tr><td>Server not running</td><td>Friendly global error message</td><td>Pass</td></tr>
+  </table>
+
+  <h2>10. How to run on a local PC</h2>
+  <p>See the included file <strong>Larrinetta_G_Reeves_LOCAL_SETUP_GUIDE.html</strong> in this submission package. Summary:</p>
+  <pre>cd SerenCal_Application
+php -S localhost:8080
+# Open http://localhost:8080/ in your browser</pre>
+
+  <h2>11. Conclusion</h2>
+  <p>SerenCal successfully meets the internship project requirements: HTML structure, CSS styling, Bootstrap responsiveness, AJAX without page refresh, and robust validation. The project strengthened my skills in UI design, asynchronous JavaScript, and PHP JSON APIs. I am grateful to Solitaire Infosystems for the opportunity to complete this work during my website development internship.</p>
+
+  <h2>12. Future scope</h2>
+  <ul>
+    <li>User login and saved calculation history (database).</li>
+    <li>Macronutrient breakdown (protein, carbohydrates, fats).</li>
+    <li>PDF export of results.</li>
+    <li>Deployment on Solitaire Infosystems hosting environment.</li>
+  </ul>
+
+  <h2>13. References</h2>
+  <ul>
+    <li>Mifflin MD, St Jeor ST, et al. â€” Resting metabolic rate prediction equations.</li>
+    <li>Bootstrap 5 Documentation â€” getbootstrap.com</li>
+    <li>MDN Web Docs â€” fetch API, Form validation</li>
+    <li>PHP Manual â€” json_encode, file_get_contents</li>
+  </ul>
+
+  <p class="signature" style="margin-top:2.5rem;">
+    <strong>Prepared by:</strong> Larrinetta G. Reeves<br />
+    <strong>Internship:</strong> Website Development, Solitaire Infosystems<br />
+    <strong>Project:</strong> SerenCal â€” Calorie Requirement Calculator<br />
+    <strong>Date:</strong> May 2026
+  </p>
+
+</body>
+</html>
+
